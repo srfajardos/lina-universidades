@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Decisión: Universidades de Derecho en Colombia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            accent: '#38bdf8',
+                            warning: '#ef4444',
+                            corp: '#3b82f6', // Azul para empresas
+                            estado: '#f59e0b', // Naranja para gobierno
+                            intelectual: '#10b981', // Verde para academia
+                            hibrida: '#8b5cf6' // Morado para combinados
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); }
+        .transition-all { transition: all 0.3s ease; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <header class="border-b border-slate-700 bg-brand-dark sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-black tracking-tight text-white"><i class="fa-solid fa-scale-balanced text-brand-accent mr-3"></i>¿Qué tipo de abogada quieres ser?</h1>
+                    <p class="text-sm text-slate-400 mt-1 font-mono">GUÍA ESTRATÉGICA PARA ELEGIR UNIVERSIDAD // EXPLICADA PASO A PASO</p>
+                </div>
+                <div class="text-right flex-shrink-0">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brand-corp/20 text-brand-accent border border-brand-corp">
+                        <i class="fa-solid fa-bullseye mr-2"></i> ENFOQUE PRÁCTICO
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12">
+
+        <section class="space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold border-l-4 border-brand-accent pl-3 mb-2">Las 15 Mejores Facultades</h2>
+                    <p class="text-slate-400 text-sm max-w-2xl">Filtra las universidades según el área del derecho que más te interese. En Colombia, no todas las universidades enseñan lo mismo; cada una te prepara para un mundo diferente.</p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="filters">
+                    <button class="filter-btn active px-4 py-2 text-sm font-semibold rounded-md bg-slate-700 text-white transition-all hover:bg-slate-600" data-filter="all">Todas</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-corp text-brand-corp transition-all hover:bg-brand-corp hover:text-white" data-filter="corp" title="Para trabajar en grandes empresas y negocios">Empresas y Negocios</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-estado text-brand-estado transition-all hover:bg-brand-estado hover:text-white" data-filter="estado" title="Para ser juez, fiscal o trabajar en el gobierno">Gobierno y Juzgados</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-intelectual text-brand-intelectual transition-all hover:bg-brand-intelectual hover:text-white" data-filter="intelectual" title="Para defender derechos humanos e investigar">Derechos Humanos / Social</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-hibrida text-brand-hibrida transition-all hover:bg-brand-hibrida hover:text-white" data-filter="hibrida" title="Equilibrio entre empresas y gobierno">Híbrida (Combinada)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="university-grid">
+                
+                <!-- Card 1 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">EMPRESAS Y NEGOCIOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$350M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. de los Andes</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Bogotá</p>
+                        <p class="text-sm text-slate-300 mb-4">Te prepara para trabajar asesorando grandes empresas internacionales y bancos. El objetivo aquí es aprender cómo se compran, venden y fusionan empresas gigantes.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Programa "Quiero Estudiar" (Hasta 95%), Fondec.</p>
+                        <a href="https://derecho.uniandes.edu.co/programas/pregrado-en-derecho/" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">GOBIERNO Y JUZGADOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$230M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. Externado</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Bogotá</p>
+                        <p class="text-sm text-slate-300 mb-4">Es la mejor opción si quieres ser Jueza, Fiscal (investigar delitos graves) o trabajar en el Gobierno. Te enseñan cómo funciona el Estado por dentro.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Crédito Condonable Externado, descuentos por promedio (>4.0).</p>
+                        <a href="https://www.uexternado.edu.co/programa/derecho/pregrado-en-derecho/" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="hibrida">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-hibrida/20 text-brand-hibrida border border-brand-hibrida/30">HÍBRIDA (COMBINADA)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$250M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Pontificia U. Javeriana</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Bogotá</p>
+                        <p class="text-sm text-slate-300 mb-4">Te da un equilibrio. Aprendes a asesorar empresas, pero también te enseñan mucho sobre derecho de familia (divorcios, herencias) y te conectan para trabajar en el gobierno.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Beca Bachiller Destacado, créditos directos PUJ.</p>
+                        <a href="https://www.javeriana.edu.co/carrera-derecho" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">GOBIERNO Y JUZGADOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$240M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. del Rosario</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Bogotá</p>
+                        <p class="text-sm text-slate-300 mb-4">Se enfoca en las leyes que rigen al país (Constitución). Sus graduados suelen ser quienes toman las decisiones finales en las cortes más altas de Colombia.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Beca Sueño Ser, sistema de financiamiento propio.</p>
+                        <a href="https://urosario.edu.co/facultad-de-jurisprudencia/pregrado-en-derecho" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="intelectual">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-intelectual/20 text-brand-intelectual border border-brand-intelectual/30">DERECHOS HUMANOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Pública</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. Nacional de Colombia</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Bogotá</p>
+                        <p class="text-sm text-slate-300 mb-4">Te enseñan a entender cómo las leyes afectan a la sociedad, a defender los Derechos Humanos y a ayudar a comunidades vulnerables. Muy respetada intelectualmente.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Política de Gratuidad, PBM (Pago según renta).</p>
+                        <a href="https://derecho.bogota.unal.edu.co/formacion/pregrado/derecho/" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">EMPRESAS Y NEGOCIOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$220M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. de La Sabana</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Chía</p>
+                        <p class="text-sm text-slate-300 mb-4">Enfocada en derecho para empresas pero con valores muy tradicionales. Excelente si quieres trabajar asesorando a grandes marcas de alimentos o consumo masivo.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Fondo de Becas Sabana (Requiere trabajo en U).</p>
+                        <a href="https://www.unisabana.edu.co/programas/carreras/derecho/" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">EMPRESAS (REGIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$190M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. EAFIT</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Medellín</p>
+                        <p class="text-sm text-slate-300 mb-4">Totalmente enfocada en negocios, cómo crear empresas y finanzas. Te conectarás con los grandes empresarios y startups tecnológicas de Antioquia.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Becas EAFIT, respaldo de fondos del Grupo Empresarial Antioqueño.</p>
+                        <a href="https://www.eafit.edu.co/programas/derecho" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="intelectual">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-intelectual/20 text-brand-intelectual border border-brand-intelectual/30">DERECHOS HUMANOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Pública</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. de Antioquia</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Medellín</p>
+                        <p class="text-sm text-slate-300 mb-4">Muy fuerte en derecho para defender a los trabajadores y en derecho penal. Tienen una visión crítica de la sociedad y una fuerte conexión con los juzgados de la región.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Política de Gratuidad, apoyos de cooperativas regionales.</p>
+                        <a href="https://derecho.udea.edu.co/" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">EMPRESAS (REGIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$190M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. Icesi</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Cali</p>
+                        <p class="text-sm text-slate-300 mb-4">Te enseñan a ser el abogado interno de grandes corporaciones del Valle del Cauca y a ayudar a los emprendedores a estructurar sus negocios.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Beca Icesos, financiamiento compartido vía Lumni.</p>
+                        <a href="https://www.icesi.edu.co/programas/derecho" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">EMPRESAS (REGIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$180M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. del Norte</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Barranquilla</p>
+                        <p class="text-sm text-slate-300 mb-4">Los reyes del derecho en la costa. Te enseñan sobre comercio internacional, leyes de puertos marítimos, aduanas y logística empresarial.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Programa Roble Amarillo, becas empresariales.</p>
+                        <a href="https://www.uninorte.edu.co/web/departamento-de-derecho" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="hibrida">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-hibrida/20 text-brand-hibrida border border-brand-hibrida/30">HÍBRIDA (COMBINADA)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$180M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Pontificia U. Javeriana</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Cali</p>
+                        <p class="text-sm text-slate-300 mb-4">Te enseñan a resolver conflictos entre personas o empresas (mediación) con un estilo de enseñanza más clásico y estructurado que su competencia local.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Becas institucionales, convenios financieros locales.</p>
+                        <a href="https://www.javerianacali.edu.co/programas/derecho" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">GOBIERNO Y JUZGADOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> ~$140M COP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. Pontificia Bolivariana</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Medellín</p>
+                        <p class="text-sm text-slate-300 mb-4">Conservadora y tradicional. Si quieres defender casos de familia (divorcios), herencias o trabajar en alcaldías, esta es la escuela histórica para eso.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Créditos directos UPB, cooperativas solidarias.</p>
+                        <a href="https://www.upb.edu.co/es/pregrados/derecho-medellin" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="intelectual">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-intelectual/20 text-brand-intelectual border border-brand-intelectual/30">DERECHOS HUMANOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Pública</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. del Valle</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Cali</p>
+                        <p class="text-sm text-slate-300 mb-4">Su fuerte es defender a comunidades, sindicatos y velar por el cumplimiento de los derechos sociales en el suroccidente de Colombia.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Política de Gratuidad, costo según declaración de renta.</p>
+                        <a href="https://www.univalle.edu.co/" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Universidad</a>
+                    </div>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">GOBIERNO Y JUZGADOS</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Pública</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. Industrial de Santander</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Bucaramanga</p>
+                        <p class="text-sm text-slate-300 mb-4">Se enfocan en el derecho público: cómo funciona administrativamente el Estado, cómo se controlan los contratos públicos y las obras.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Política de Gratuidad, apoyos alimentarios UIS.</p>
+                        <a href="https://uis.edu.co/es/oferta-academica/facultad-de-ciencias-humanas/derecho/" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">GOBIERNO (TRADICIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Pública</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">U. del Cauca</h3>
+                        <p class="text-xs text-brand-accent mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Popayán</p>
+                        <p class="text-sm text-slate-300 mb-4">De aquí han salido históricamente los jueces más importantes de Colombia. Un trampolín directo a las cortes sin vivir en Bogotá.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto space-y-3">
+                        <p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded"><strong class="text-slate-400 block mb-1">Apoyo Financiero:</strong> Política de Gratuidad (Matrícula Cero) del Gobierno.</p>
+                        <a href="https://www.unicauca.edu.co/versionP/pregrado/derecho" target="_blank" class="block text-center w-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs py-2 rounded transition-all"><i class="fa-solid fa-link mr-1"></i> Ver Facultad</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mt-12 space-y-6">
+            <h2 class="text-2xl font-bold border-l-4 border-brand-accent pl-3 mb-2">Explora tu Vocación: ¿De qué se trata cada Rama?</h2>
+            <p class="text-slate-400 text-sm max-w-2xl mb-6">El "Derecho" no es una sola cosa. Dependiendo de lo que elijas, tu día a día, las personas con las que hables y los problemas que resuelvas serán completamente distintos.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                
+                <div class="bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-red-900/50 flex items-center justify-center text-red-400">
+                            <i class="fa-solid fa-gavel"></i>
+                        </div>
+                        <h4 class="font-bold text-white">Derecho Penal</h4>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed"><strong>De qué trata:</strong> Delitos, investigaciones, libertad y cárcel. Eres fiscal (acusa) o defensor (protege al acusado).</p>
+                    <p class="text-xs text-slate-400 mt-2 italic">Realidad: Alta carga emocional. Lidian con la parte más oscura de la sociedad, crímenes y violencia extrema diaria.</p>
+                </div>
+
+                <div class="bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-900/50 flex items-center justify-center text-blue-400">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h4 class="font-bold text-white">Derecho Corporativo y Comercial</h4>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed"><strong>De qué trata:</strong> Ayudar a empresas a hacer negocios, firmar contratos millonarios, crear marcas o fusionarse con otras empresas.</p>
+                    <p class="text-xs text-slate-400 mt-2 italic">Realidad: Rara vez vas a un juzgado. Todo es dinero, contratos, negociación y leer documentos en una oficina.</p>
+                </div>
+
+                <div class="bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-emerald-900/50 flex items-center justify-center text-emerald-400">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <h4 class="font-bold text-white">Derecho Público / Administrativo</h4>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed"><strong>De qué trata:</strong> Las reglas del Gobierno. Cómo funcionan los ministerios, las alcaldías, y cómo los ciudadanos pueden demandar al Estado.</p>
+                    <p class="text-xs text-slate-400 mt-2 italic">Realidad: Mucha burocracia, documentos oficiales y lentitud del sistema estatal. Ideal si te gusta la política.</p>
+                </div>
+
+                <div class="bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-purple-900/50 flex items-center justify-center text-purple-400">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h4 class="font-bold text-white">Derecho Laboral</h4>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed"><strong>De qué trata:</strong> Sindicatos, contratos de trabajo, despidos injustos, pensiones y seguridad social.</p>
+                    <p class="text-xs text-slate-400 mt-2 italic">Realidad: Es un constante tire y afloje entre defender los derechos del trabajador vs. proteger el dinero del empresario.</p>
+                </div>
+
+                <div class="bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-pink-900/50 flex items-center justify-center text-pink-400">
+                            <i class="fa-solid fa-house-chimney-crack"></i>
+                        </div>
+                        <h4 class="font-bold text-white">Derecho de Familia y Civil</h4>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed"><strong>De qué trata:</strong> Divorcios, peleas por herencias, adopciones, cuotas de alimentos y problemas de propiedades o linderos.</p>
+                    <p class="text-xs text-slate-400 mt-2 italic">Realidad: Conflictos muy personales y desgastantes a nivel humano. Muchas peleas entre parientes.</p>
+                </div>
+
+                <div class="bg-slate-800 p-5 rounded-lg border border-slate-700 hover:border-slate-500 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-teal-900/50 flex items-center justify-center text-teal-400">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h4 class="font-bold text-white">Derecho Internacional</h4>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed"><strong>De qué trata:</strong> Tratados entre países, aduanas, exportaciones o protección global de Derechos Humanos.</p>
+                    <p class="text-xs text-slate-400 mt-2 italic">Realidad: Suena glamuroso, pero requiere dominar idiomas y especializarse fuertemente después de la universidad.</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="mt-12 bg-slate-800 rounded-xl p-8 border border-slate-700 shadow-lg">
+            <h2 class="text-2xl font-bold border-l-4 border-brand-accent pl-3 mb-6"><i class="fa-solid fa-piggy-bank mr-2"></i>Cómo se paga esto (Para cualquier universidad)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-brand-dark p-5 rounded-lg border border-slate-600">
+                    <h4 class="font-bold text-lg text-white mb-2">Crédito ICETEX (Gobierno)</h4>
+                    <p class="text-sm text-slate-300">El gobierno te presta la plata. Te permite pagar el 0%, el 25% o el 50% mientras estudias, y el resto cuando te gradúes. <strong>Ojo:</strong> Los intereses suben si la economía del país empeora (inflación).</p>
+                </div>
+                <div class="bg-brand-dark p-5 rounded-lg border border-slate-600">
+                    <h4 class="font-bold text-lg text-white mb-2">Fondos como "Lumni"</h4>
+                    <p class="text-sm text-slate-300">No es un préstamo normal. Ellos te pagan la carrera ahora, pero firmas un contrato prometiendo darles (por ejemplo) el 15% de tu sueldo mensual durante 5 años <em>después</em> de graduarte.</p>
+                </div>
+                <div class="bg-brand-dark p-5 rounded-lg border border-red-900">
+                    <h4 class="font-bold text-lg text-red-400 mb-2">Bancos (Sufi, Pichincha)</h4>
+                    <p class="text-sm text-slate-300">Te prestan el dinero semestre a semestre. Cobran los intereses más caros del mercado. Es una trampa de deudas si tu familia no tiene ahorros constantes. <strong class="text-red-400">Evítalos si es posible.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-12 space-y-6">
+            <h2 class="text-2xl font-bold border-l-4 border-slate-400 pl-3">Estrategias Inteligentes para decidir</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-slate-800 border border-slate-700 rounded-lg p-6">
+                    <div class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-slate-300 mb-4">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Lo Obvio (Lo que hace todo el mundo)</h3>
+                    <p class="text-sm text-slate-400">Elegir la universidad simplemente porque "suena importante" o porque te gustan las instalaciones, pedirle el dinero prestado al ICETEX y cruzar los dedos para encontrar un trabajo bueno al graduarte que te permita pagar la deuda mes a mes.</p>
+                </div>
+
+                <div class="bg-slate-800 border border-brand-accent/50 rounded-lg p-6 shadow-[0_0_15px_rgba(56,189,248,0.1)]">
+                    <div class="w-10 h-10 bg-brand-accent/20 rounded-full flex items-center justify-center text-brand-accent mb-4">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Lo Inverso (Pensar al revés)</h3>
+                    <p class="text-sm text-slate-400"><strong>No elijas la universidad, elige a quién quieres conocer.</strong> Si estudias en Los Andes, pagarás por conocer empresarios. Si estudias en el Externado, conocerás futuros políticos. La decisión de dónde estudiar debe basarse en qué tipo de contactos necesitas para tu futuro, no solo en las materias.</p>
+                </div>
+
+                <div class="bg-slate-800 border border-purple-500/50 rounded-lg p-6 shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-full flex items-center justify-center text-purple-400 mb-4">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">El Camino Poco Convencional</h3>
+                    <p class="text-sm text-slate-400"><strong>Diseña tu propia carrera:</strong> Entra a una universidad más económica pero dedícate por internet (gratis) a aprender cosas que los abogados tradicionales no saben: Programación, análisis de datos o Inteligencia Artificial. Cuando te gradúes, serás una abogada tecnológica que nadie más puede igualar.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mt-12 bg-slate-800/80 border-2 border-slate-600 rounded-xl p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-accent/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+            <div class="relative z-10 flex flex-col md:flex-row gap-6 items-start">
+                <div class="flex-shrink-0 w-16 h-16 bg-slate-700 rounded-lg flex items-center justify-center text-brand-accent text-3xl border border-slate-600">
+                    <i class="fa-solid fa-filter"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-white mb-3 uppercase tracking-wide">Punto Ciego: El Embudo de la Mediocridad</h2>
+                    <p class="text-slate-300 mb-4 leading-relaxed">
+                        Es común creer que al obtener el título de abogada de una buena universidad la meta está cumplida y la vida resuelta. <strong>Esa es la mayor mentira de la educación superior.</strong>
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        Colombia gradúa miles de abogados anualmente. El título hoy es un "commodity", un simple requisito básico. Para no quedar atrapada en el embudo del desempleo o la burocracia mal pagada, tu sobrina no necesita solo "estudiar mucho", necesita dos armas no negociables: <strong>Inglés fluido (para negociar contratos transnacionales)</strong> y <strong>escapar de lo común.</strong> Si a los 22 años es una abogada civilista o penalista más, competirá contra 50.000 personas. Si se especializa en nichos áridos o técnicos (Ej. Derecho Cibernético, Impuestos Corporativos, o Regulación Energética), las empresas la buscarán a ella.
+                    </p>
+                    <div class="mt-5 p-4 bg-slate-900/50 border-l-4 border-brand-accent text-slate-200 font-medium">
+                        <strong>La Estrategia Real:</strong> Usa la universidad para dominar el inglés técnico y encontrar una especialidad rara que los abogados de 50 años no entiendan. No le pagues a la universidad para que le enseñen lo que está en los libros de texto, págale para que le enseñen a resolver los problemas tecnológicos y financieros de la próxima década.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 bg-brand-dark py-6 text-center text-slate-500 text-sm mt-12">
+        <p>Generado bajo parámetros de pensamiento crítico. La información clara es la única forma de tomar buenas decisiones.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.uni-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active styles from all buttons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-brand-dark');
+                        if(b.dataset.filter === 'all') {
+                            b.classList.remove('bg-slate-500');
+                            b.classList.add('bg-slate-700');
+                        }
+                    });
+
+                    // Add active style to clicked button
+                    const filter = btn.dataset.filter;
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-brand-dark');
+                    if(filter === 'all') {
+                        btn.classList.remove('bg-slate-700');
+                        btn.classList.add('bg-slate-500');
+                    }
+
+                    // Filter logic
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'flex';
+                            card.style.animation = 'none';
+                            card.offsetHeight; // trigger reflow
+                            card.style.animation = 'fadeIn 0.5s ease forwards';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.querySelector('[data-filter="all"]').classList.add('ring-2', 'ring-offset-2', 'ring-offset-brand-dark', 'bg-slate-500');
+        });
+    </script>
+</body>
+</html>

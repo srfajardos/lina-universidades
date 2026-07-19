@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz Estratégica: Facciones de Poder - Derecho Colombia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            accent: '#38bdf8',
+                            warning: '#ef4444',
+                            corp: '#3b82f6', // Blue
+                            estado: '#f59e0b', // Amber
+                            intelectual: '#10b981', // Emerald
+                            hibrida: '#8b5cf6' // Purple
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5); }
+        .transition-all { transition: all 0.3s ease; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <header class="border-b border-slate-700 bg-brand-dark sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-black tracking-tight text-white uppercase"><i class="fa-solid fa-chess-knight text-brand-accent mr-3"></i>Matriz Estratégica</h1>
+                    <p class="text-sm text-slate-400 mt-1 font-mono">FACCIONES DE PODER EN EL DERECHO COLOMBIANO // v.2026</p>
+                </div>
+                <div class="text-right flex-shrink-0">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-900/50 text-red-400 border border-red-800">
+                        <i class="fa-solid fa-circle-exclamation mr-2"></i> ANÁLISIS NO COMPLACIENTE
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12">
+
+        <section class="space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-4">
+                <h2 class="text-2xl font-bold border-l-4 border-brand-accent pl-3">Top 15 Instituciones por Facción</h2>
+                <div class="flex flex-wrap gap-2" id="filters">
+                    <button class="filter-btn active px-4 py-2 text-sm font-semibold rounded-md bg-slate-700 text-white transition-all hover:bg-slate-600" data-filter="all">Todas</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-corp text-brand-corp transition-all hover:bg-brand-corp hover:text-white" data-filter="corp">Económico-Corporativa</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-estado text-brand-estado transition-all hover:bg-brand-estado hover:text-white" data-filter="estado">Estado y Litigio</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-intelectual text-brand-intelectual transition-all hover:bg-brand-intelectual hover:text-white" data-filter="intelectual">Intelectual/Crítica</button>
+                    <button class="filter-btn px-4 py-2 text-sm font-semibold rounded-md bg-brand-dark border border-brand-hibrida text-brand-hibrida transition-all hover:bg-brand-hibrida hover:text-white" data-filter="hibrida">Híbrida</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="university-grid">
+                
+                <!-- Card 1 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">CORPORATIVA (ÉLITE)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 350M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. de los Andes</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Conexión directa con firmas de M&A y banca de inversión. El valor no es el currículo, es el acceso al club de capital bogotano.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Fondec/Quiero Estudiar (Becas hasta 95%). Alianzas élite Bancolombia.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">ESTADO Y LITIGIO</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 230M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. Externado</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Máquina de producción de magistrados y fiscalía. Poder político puro y litigio de alto nivel penal/administrativo.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Crédito Condonable Externado directo. Descuentos por promedio > 4.0.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="hibrida">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-hibrida/20 text-brand-hibrida border border-brand-hibrida/30">HÍBRIDA</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 250M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Pontificia U. Javeriana (BOG)</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Perfil versátil. Fuerte red en derecho de familia, comercial y un pie firme en la burocracia estatal. Red jesuita.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Becas Bachiller Destacado. Convenios directos de crédito, menor uso ICETEX.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">ESTADO Y LITIGIO</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 240M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. del Rosario</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Profunda tradición constitucional. Control sobre cortes de cierre y entidades regulatorias del Estado.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Beca Sueño Ser. Sistema de financiamiento propio escalonado.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="intelectual">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-intelectual/20 text-brand-intelectual border border-brand-intelectual/30">INTELECTUAL/CRÍTICA</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Público</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. Nacional (BOG)</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Pensamiento estructural, sociología y litigio social. Prestigio intelectual máximo; déficit corporativo.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">PBM (Costo basado en renta). Apoyos de sostenimiento estatal.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">CORPORATIVA</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 220M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. de La Sabana</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Derecho empresarial con marco ético conservador. Alta penetración en multinacionales de consumo masivo.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Fondo Becas Sabana (exige contraprestación). Red de benefactores privados.</p>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">CORPORATIVA (REGIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 190M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. EAFIT</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">El "Andes" paisa. Enfoque casi absoluto en negocios, finanzas corporativas y estructuración de proyectos.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Becas EAFIT. Alta inyección de capital de grupos antioqueños (GEA).</p>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="intelectual">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-intelectual/20 text-brand-intelectual border border-brand-intelectual/30">INTELECTUAL/CRÍTICA</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Público</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. de Antioquia</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Fuerte en penal, laboral y visión crítica. Dominio del aparato judicial en el noroccidente.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Subsidiada. Cooperativas regionales (Coonfie, JFK) para sostenimiento.</p>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">CORPORATIVA (REGIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 190M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. Icesi (Cali)</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Empresarial y emprendimiento. Formación de asesores legales in-house para las corporaciones del Valle.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Beca Icesos / Lumni. Alta integración con Acuerdos de Ingreso Compartido.</p>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="corp">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-corp/20 text-brand-corp border border-brand-corp/30">CORPORATIVA (REGIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 180M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. del Norte (BAQ)</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Dominio comercial, logístico, marítimo y portuario. Control del mercado legal de la costa caribeña.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Prog. Roble Amarillo. Respaldo por la élite industrial costeña (Promigas).</p>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="hibrida">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-hibrida/20 text-brand-hibrida border border-brand-hibrida/30">HÍBRIDA (REGIONAL)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 180M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Pontificia U. Javeriana (CALI)</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Privado y resolución de conflictos. Competidor directo de Icesi con un enfoque ligeramente más clásico.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Financiamiento jesuita, fuertes alianzas con sector financiero local.</p>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">ESTADO (CONSERVADORA)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> 140M</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. Pontificia Bolivariana</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Tradición civilista y humanista. Muy fuerte en el sector público antioqueño y litigio tradicional.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Créditos directos y cooperativas antioqueñas.</p>
+                    </div>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="intelectual">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-intelectual/20 text-brand-intelectual border border-brand-intelectual/30">INTELECTUAL/CRÍTICA</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Público</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. del Valle</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Fuerte en DD.HH., litigio social y derecho público. Perspectiva contestataria al establishment.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Basado en renta. Baja opción corporativa, alta dependencia de subsidios.</p>
+                    </div>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">ESTADO Y LITIGIO</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Público</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. Industrial de Santander</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">Rigor académico duro. Enfoque en público, administrativo y control estatal en el oriente.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Liquidación según estrato y colegio. Fondos de apoyo regionales.</p>
+                    </div>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="uni-card glass-panel rounded-xl p-6 card-hover flex flex-col justify-between" data-category="estado">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-brand-estado/20 text-brand-estado border border-brand-estado/30">ESTADO (ENDOGÁMICA)</span>
+                            <span class="text-slate-400 text-sm font-mono"><i class="fa-solid fa-sack-dollar mr-1"></i> Público</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">U. del Cauca</h3>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-3">La incubadora histórica de magistrados. Tradición pura. Trampolín directo a altas cortes sin pasar por Bogotá.</p>
+                    </div>
+                    <div class="border-t border-slate-700 pt-4 mt-auto">
+                        <p class="text-xs text-slate-400 font-semibold mb-1 uppercase tracking-wider">Apalancamiento</p>
+                        <p class="text-xs text-slate-300">Pública subsidiada. Costos de vida en Popayán son drásticamente inferiores.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mt-12 bg-slate-800 rounded-xl p-8 border border-slate-700 shadow-lg">
+            <h2 class="text-2xl font-bold border-l-4 border-brand-accent pl-3 mb-6"><i class="fa-solid fa-building-columns mr-2"></i>Financiamiento Transversal de Mercado</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-brand-dark p-5 rounded-lg border border-slate-600">
+                    <h4 class="font-bold text-lg text-white mb-2">ICETEX</h4>
+                    <p class="text-sm text-slate-300">Crédito estatal. Tasa atada al IPC (riesgo inflacionario alto). Líneas Tú Eliges (0%, 25%, 50% en época de estudios).</p>
+                </div>
+                <div class="bg-brand-dark p-5 rounded-lg border border-slate-600">
+                    <h4 class="font-bold text-lg text-white mb-2">Fondos Lumni (ISA)</h4>
+                    <p class="text-sm text-slate-300">Acuerdo de Ingreso Compartido. No genera deuda de capital, cedes un porcentaje (15-20%) de tus ingresos futuros.</p>
+                </div>
+                <div class="bg-brand-dark p-5 rounded-lg border border-red-900">
+                    <h4 class="font-bold text-lg text-red-400 mb-2">Banca Comercial (Sufi, etc.)</h4>
+                    <p class="text-sm text-slate-300">Créditos semestrales a tasas usureras. Trampa financiera para clases medias sin liquidez. <strong class="text-red-400">Evitar si es posible.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-12 space-y-6">
+            <h2 class="text-2xl font-bold border-l-4 border-slate-400 pl-3">Estrategias de Inserción</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-slate-800 border border-slate-700 rounded-lg p-6">
+                    <div class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-slate-300 mb-4">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">El Ángulo Obvio</h3>
+                    <p class="text-sm text-slate-400">Identificar la facción objetivo y aplicar a becas (Quiero Estudiar, Sueño Ser) e ICETEX simultáneamente. Asumir la deuda apostando a que el salario de enganche permitirá pagar la cuota sin default a largo plazo.</p>
+                </div>
+
+                <div class="bg-slate-800 border border-brand-accent/50 rounded-lg p-6 shadow-[0_0_15px_rgba(56,189,248,0.1)]">
+                    <div class="w-10 h-10 bg-brand-accent/20 rounded-full flex items-center justify-center text-brand-accent mb-4">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">El Ángulo Inverso</h3>
+                    <ul class="text-sm text-slate-400 space-y-3 list-disc pl-4">
+                        <li><strong>La deuda como látigo:</strong> Renunciar a becas y usar Lumni. Usar el estrés financiero asfixiante como motor para llegar a socio antes de los 35 años.</li>
+                        <li><strong>Arbitraje Burocrático:</strong> Entrar a U. del Cauca o UIS ($15M total), usar los $200M ahorrados para financiar campañas políticas locales. En Colombia, financiar políticos da cargos más rápido que un diploma.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-800 border border-purple-500/50 rounded-lg p-6 shadow-[0_0_15px_rgba(168,85,247,0.1)]">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-full flex items-center justify-center text-purple-400 mb-4">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">El Ángulo de Fricción</h3>
+                    <ul class="text-sm text-slate-400 space-y-3 list-disc pl-4">
+                        <li><strong>Mercenarismo ESG:</strong> Explotar métricas de diversidad. Negociar admisiones amenazando con llevar su "cuota de diversidad" a la competencia para forzar financiamiento 100%.</li>
+                        <li><strong>Deserción Planificada:</strong> Pagar de contado 4 semestres en Los Andes para absorber el networking. En 5to semestre, transferirse a U. Libre/Católica para sacar el título barato, evadiendo la trampa de los consultorios.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mt-12 bg-red-950/40 border-2 border-red-900 rounded-xl p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+            <div class="relative z-10 flex flex-col md:flex-row gap-6 items-start">
+                <div class="flex-shrink-0 w-16 h-16 bg-red-900/50 rounded-lg flex items-center justify-center text-red-500 text-3xl border border-red-700">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-red-400 mb-3 uppercase tracking-wide">Punto Ciego: La Falacia del Pregrado</h2>
+                    <p class="text-slate-300 mb-4 leading-relaxed">
+                        Estás evaluando el apalancamiento financiero de la carrera como si el título de pregrado fuera el activo final a comprar. <strong>Es falso.</strong>
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        En la facción Económico-Corporativa, el pregrado en Colombia es solo el "ticket de entrada" al lobby del edificio. El verdadero cuello de botella financiero ocurre a los 26 años, cuando tu sobrina <strong>obligatoriamente</strong> necesitará <strong>$100,000 USD (aprox. $400M COP) de contado</strong> para pagar un <em>LL.M. (Master of Laws)</em> en Harvard, NYU, o LSE, y poder aprobar el <em>Bar Exam</em> en Nueva York.
+                    </p>
+                    <div class="mt-5 p-4 bg-red-900/30 border-l-4 border-red-500 text-white font-semibold">
+                        Si agotas tu capacidad de crédito hoy para pagar el Externado o Los Andes, la dejarás estancada como abogada junior generalista para siempre. La estrategia debe diseñarse desde el costo del posgrado internacional hacia atrás, no desde el pregrado hacia adelante.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 bg-brand-dark py-6 text-center text-slate-500 text-sm mt-12">
+        <p>Generado bajo parámetros de pensamiento divergente estricto. Análisis estratégico estructural.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.uni-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active styles from all buttons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-brand-dark');
+                        if(b.dataset.filter === 'all') {
+                            b.classList.remove('bg-slate-500');
+                            b.classList.add('bg-slate-700');
+                        }
+                    });
+
+                    // Add active style to clicked button
+                    const filter = btn.dataset.filter;
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-brand-dark');
+                    if(filter === 'all') {
+                        btn.classList.remove('bg-slate-700');
+                        btn.classList.add('bg-slate-500');
+                    }
+
+                    // Filter logic
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'flex';
+                            // Slight animation reset
+                            card.style.animation = 'none';
+                            card.offsetHeight; // trigger reflow
+                            card.style.animation = 'fadeIn 0.5s ease forwards';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Basic keyframe animation setup in JS
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Set initial active state on 'all'
+            document.querySelector('[data-filter="all"]').classList.add('ring-2', 'ring-offset-2', 'ring-offset-brand-dark', 'bg-slate-500');
+        });
+    </script>
+</body>
+</html>
